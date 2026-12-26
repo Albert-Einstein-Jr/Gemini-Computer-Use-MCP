@@ -2,16 +2,16 @@
 
 专为**网页端 Gemini（通过内网穿透 Streamable HTTP 或浏览器桥接）**设计的本地融合版 Windows MCP Server，复刻类似 Antigravity 的三层能力体系：
 
-1. **第一层（核心默认，解决 ~85% 任务，零视觉）**：类 Antigravity 的文件、CLI 与后台进程管理工具
+1. **第一层（默认，零视觉）**：类 Antigravity 的文件、CLI 与后台进程管理工具
    - `run_powershell`：强制 UTF-8 输出（解决中文乱码）、超时自动清理整棵进程树、高危命令拦截与审计日志
    - `start_background_process` / `get_background_process_output` / `stop_background_process` / `list_background_processes`：管理常驻开发服务（如 `vite`、`uvicorn`、`tsc --watch`），支持环形日志缓冲实时读取、按进程树彻底终止，并随 MCP Server 退出自动清理
    - `read_file` / `write_file` / `edit_file` / `list_directory` / `grep_search`：精确行号读取与代码片段替换（自动兼容 Windows `CRLF`/`LF` 与无 BOM UTF-8），避免让模型拼命令行改文件
    - `get_environment_info` / `set_working_directory`
-2. **第二层（桌面 GUI 控制，解决 ~10% 任务，零视觉）**：Windows UI Automation 无障碍控件树
+2. **第二层（桌面 GUI 控制，零视觉）**：Windows UI Automation 无障碍控件树
    - `list_windows`：列出所有可见桌面窗口句柄、标题、进程与坐标
    - `inspect_ui_tree`：将目标窗口的按钮、输入框、列表项导出为纯文本树（0 视觉 Token）
    - `ui_interact`：支持按控件名/ID 直接触发点击或输入完整中文（`click_control`、`set_text`，支持 `left`/`right`/`middle`/`double`）、发送快捷键（`hotkey`）、激活窗口（`activate_window`）、滚轮（`scroll`）、悬停（`hover`）、平滑拖拽（`drag`）以及等待异步控件出现（`wait_for_control`）
-3. **第三层（视觉兜底，仅最后 ~5% 场景）**：高分屏校准 + 压缩截图 + 本地图片读取 + `0~1000` 归一化坐标
+3. **第三层（视觉控制）**：高分屏校准 + 压缩截图 + 本地图片读取 + `0~1000` 归一化坐标
    - `screenshot_fallback`：提示词层面严格压制截屏冲动，仅在自绘 Canvas/游戏/图片界面或空控件树时触发；自动启用 Windows Per-Monitor DPI v2 校准，长边缩放至 `1366px` JPEG 降低延迟，默认以 `return_mode="resource"`（`EmbeddedResource` Blob，兼容网页端 Gemini，也支持 `resource_only`/`image`/`image_only`/`data_uri`）返回且不覆盖用户剪贴板（`copy_to_clipboard=False`），保存本地后可通过 `ui_interact(action="click_norm", norm_x=..., norm_y=...)` 精准还原点击位置。
    - `read_image`：在允许目录内安全读取本地图片（PNG/JPEG/WEBP/BMP/GIF），支持自动缩放、格式转换（`auto`/`jpeg`/`png`/`webp`）、可选复制剪贴板，默认以 `return_mode="resource"` 返回（兼容网页端 Gemini），同时支持 `resource_only` / `image` / `image_only` / `data_uri` 以适配不同客户端连接器。
 
