@@ -1,6 +1,6 @@
 # Local Agent Fused MCP Server（CLI 优先 + 控件树 + 视觉回退）
 
-专为**网页端 Gemini（通过内网穿透 Streamable HTTP 或浏览器桥接）**设计的本地融合版 Windows MCP Server，复刻类似 Antigravity 的三层能力体系：
+为网页端 Gemini（通过内网穿透 Streamable HTTP 或浏览器桥接）设计的本地融合版 Windows MCP Server，复刻类似 Antigravity 的三层能力体系：
 
 1. **第一层（默认，零视觉）**：类 Antigravity 的文件、CLI 与后台进程管理工具
    - `run_powershell`：强制 UTF-8 输出（解决中文乱码）、超时自动清理整棵进程树、高危命令拦截与审计日志
